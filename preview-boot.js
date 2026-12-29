@@ -4,7 +4,9 @@
   const base = window.PREVIEW.base, tried = () => { try { return sessionStorage.getItem('pv-boot'); } catch { return '1'; } };
   if (tried() === '2') return; // it failed twice here: stay static
   const box = document.createElement('p'); box.className = 'pv-toast on'; box.textContent = 'لحظة، نحضر المعاينة الحية...';
-  document.addEventListener('DOMContentLoaded', () => document.body.append(box));
+  let over = false; const stop = () => { over = true; box.remove(); };
+  document.addEventListener('DOMContentLoaded', () => { if (!over) document.body.append(box); });
+  setTimeout(stop, 12000);
   const go = () => { try { sessionStorage.setItem('pv-boot', tried() === '1' ? '2' : '1'); } catch { /* private mode */ } location.reload(); };
-  navigator.serviceWorker.register(`${base}/sw.js`, { scope: `${base}/` }).then(() => navigator.serviceWorker.ready).then(() => { if (navigator.serviceWorker.controller) go(); else navigator.serviceWorker.addEventListener('controllerchange', go, { once: true }); }).catch(() => box.remove());
+  navigator.serviceWorker.register(`${base}/sw.js`, { scope: `${base}/` }).then(() => navigator.serviceWorker.ready).then(() => { if (navigator.serviceWorker.controller) go(); else navigator.serviceWorker.addEventListener('controllerchange', go, { once: true }); }).catch(stop);
 })();
