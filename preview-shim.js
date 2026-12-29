@@ -36,6 +36,7 @@
     if (f.matches('[data-reg], #scan-form')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     const to = f.getAttribute('action') || '';
+    if (/\/admin\/desk\/\d+\/?$/.test(to)) { location.href = `${D.base}${D.desk}/`; return; }
     if (/\/track\/?$/.test(to)) { location.href = `${D.base}/ticket/${D.tickets.find((t) => t.status === 'confirmed').token}/`; return; }
     if (/logout\/?$/.test(to)) { location.href = `${D.base}/`; return; }
     toast('هذه معاينة فقط: الزر يعمل في الموقع الحقيقي، وهنا لا يحفظ شيء.');

@@ -76,6 +76,18 @@ input[type=file]:not(.drop input,.file-btn input){padding:11px;font-size:.95rem}
 .login form{width:100%}.login .coin img{width:130px}.login .podium{width:220px}.login .orbit{width:240px;margin-left:-120px;height:66px}.login .coin{margin-bottom:-14px}
 .code-in{text-transform:uppercase;font:800 1.5rem/1.4 Cairo,monospace;letter-spacing:.12em;text-align:center!important}
 
+/* Registering at the centre */
+.desk{max-width:640px}.cash{display:flex;gap:14px;align-items:center;margin-top:14px}.cash .i{width:44px;height:44px;color:var(--good)}.cash small{display:block;color:var(--soft)}.cash-s{font-weight:700;color:var(--good)}
+.hand-grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:30px;align-items:start}
+.slip{background:#fff;color:#101c4d;border-radius:26px;padding:24px;text-align:center;box-shadow:0 0 0 4px var(--gold),0 20px 44px var(--drop);animation:stamp .5s cubic-bezier(.2,1.4,.4,1)}
+.slip header{display:flex;gap:14px;align-items:center;justify-content:center;border-bottom:2px dashed #aab4e6;padding-bottom:14px}.slip header b,.slip header small{display:block;text-align:start}.slip header b{font:900 1.3rem/1.4 Cairo,Tahoma,sans-serif}
+.adm-main .slip h1{font-size:1.3rem;margin-top:14px}.slip-name{font:900 1.6rem/1.5 Cairo,Tahoma,sans-serif}.slip-qr{width:250px;margin:8px auto 0}
+.slip-code b{display:block;font:900 2rem/1.2 Cairo,monospace;letter-spacing:.16em}
+.slip dl{margin-top:12px;border-top:2px dashed #aab4e6;padding-top:10px;text-align:start}.slip dl div{display:flex;justify-content:space-between;gap:14px;padding-block:3px}.slip dd{font-weight:700;text-align:end}
+.slip footer{display:flex;justify-content:space-between;margin-top:10px;font-size:.92rem}
+.hand-side{display:grid;gap:16px}.hand-side .card-form{margin:0;padding:18px 24px 22px}.hand-side .btns{margin-top:4px}
+@media (max-width:900px){.hand-grid{grid-template-columns:minmax(0,1fr)}.slip{max-width:420px;width:100%;margin-inline:auto}}
+
 /* Students of one course */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:20px}
 .stat{padding:16px;text-align:center;border-radius:24px;transition:translate .25s}.stat:hover{translate:0 -5px}
@@ -179,3 +191,4 @@ td b[dir=ltr]{font:800 1.12rem/1 Cairo,monospace;letter-spacing:.1em}td .btn{min
 }
 @media print{.adm{background:#fff;color:#000}.top,.demo-bar,.crumbs,.seats-box,.filters,.flash,#roster :is(td,th):last-child,#roster form{display:none!important}.glass{background:none!important;box-shadow:none!important}.adm *{color:#000!important}td,th{padding:4px 6px;font-size:11px}}
 .crs li>div{grid-template-columns:1.4fr 1.3fr .6fr 145px auto}
+@media print{.no-print{display:none!important}.hand-grid{display:block}.slip{box-shadow:none;border:2px solid #000;border-radius:14px;width:80mm;max-width:none;margin:0 auto;padding:5mm;animation:none;break-inside:avoid}.slip-qr{width:50mm}.adm:has(.slip) .adm-main{padding:0}@page{margin:8mm}}
